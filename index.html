@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Informasi Data Sekolah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+*, input, select, textarea, button {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+:root {
+  --primary: #10b981;
+  --primary-hover: #059669;
+  --primary-light: #ecfdf5;
+  --primary-dark: #064e3b;
+  --primary-glow: rgba(16, 185, 129, 0.15);
+
+  --status-op: #10b981;
+  --status-op-light: #ecfdf5;
+  --status-op-dark: #047857;
+
+  --status-non: #f43f5e;
+  --status-non-light: #fff1f2;
+  --status-non-dark: #be123c;
+
+  --status-pending: #f59e0b;
+  --status-pending-light: #fef3c7;
+  --status-pending-dark: #b45309;
+
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --border: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -4px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ── */
+header {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 58px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  flex-shrink: 0;
+}
+.logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--primary) 0%, #059669 100%);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: white;
+  box-shadow: 0 4px 10px rgba(16,185,129,0.25);
+  flex-shrink: 0;
+}
+header h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.01em; color: var(--text); }
+header .sub { font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.live-badge {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 11px; font-weight: 600;
+  color: var(--status-op-dark);
+  background: var(--status-op-light);
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid rgba(16,185,129,0.2);
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--status-op);
+  box-shadow: 0 0 0 0 rgba(16,185,129,0.7);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16,185,129,0.7); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+.nav-tabs {
+  display: flex; gap: 2px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  border: 1px solid var(--border);
+}
+.nav-tab {
+  padding: 5px 14px; border-radius: 6px;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; border: none;
+  background: transparent; color: var(--text-muted);
+  transition: var(--transition);
+}
+.nav-tab.active {
+  background: var(--panel); color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+.nav-tab:hover:not(.active) { color: var(--text); }
+
+/* ── STAT CARDS ── */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  padding: 12px 1.5rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.stat-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex; align-items: center; gap: 10px;
+  transition: var(--transition);
+}
+.stat-card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-sm); }
+.stat-card .icon-box {
+  width: 30px; height: 30px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+  background: var(--panel); border: 1px solid var(--border);
+}
+.stat-card .label { font-size: 10px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.03em; line-height: 1.2; }
+.stat-card .value { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.15; }
+.stat-card.hl-total .icon-box { background: var(--primary-light); color: var(--primary-dark); }
+.stat-card.hl-negeri .icon-box { background: #eff6ff; color: #1d4ed8; }
+.stat-card.hl-negeri .value { color: #1d4ed8; }
+.stat-card.hl-swasta .icon-box { background: #fdf4ff; color: #7e22ce; }
+.stat-card.hl-swasta .value { color: #7e22ce; }
+.stat-card.hl-siswa .icon-box { background: var(--status-op-light); color: var(--status-op-dark); }
+.stat-card.hl-siswa .value { color: var(--status-op-dark); }
+.stat-card.hl-rombel .icon-box { background: #fef3c7; color: #b45309; }
+.stat-card.hl-rombel .value { color: #b45309; }
+.stat-card.hl-kab .icon-box { background: #fff1f2; color: #be123c; }
+.stat-card.hl-kab .value { color: #be123c; }
+
+/* ── MAIN CONTENT ── */
+.content {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* SECTIONS */
+.section-title {
+  font-size: 13px; font-weight: 800; color: var(--text);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* GRID CHARTS */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 14px;
+}
+.chart-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.chart-card.wide {
+  grid-column: span 2;
+}
+.chart-label {
+  font-size: 12px; font-weight: 700; color: var(--text);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.chart-sub { font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+canvas { max-height: 200px; }
+
+/* PROGRESS BARS */
+.progress-list { display: flex; flex-direction: column; gap: 10px; }
+.progress-item { display: flex; flex-direction: column; gap: 4px; }
+.progress-row { display: flex; justify-content: space-between; align-items: center; }
+.progress-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.progress-val { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+.progress-track {
+  height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%; border-radius: 999px;
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* DONUT LEGEND */
+.donut-legend { display: flex; flex-direction: column; gap: 6px; }
+.legend-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.legend-pct { margin-left: auto; color: var(--text-muted); font-weight: 700; }
+
+/* ── TOOLBAR (table area) ── */
+.table-toolbar {
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap;
+}
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 8px 12px; background: var(--panel);
+  transition: var(--transition); flex: 1; min-width: 220px;
+}
+.search-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+.search-box input {
+  border: none; background: none; outline: none;
+  font-size: 13px; font-weight: 500; flex: 1; color: var(--text);
+}
+.search-box input::placeholder { color: var(--text-muted); }
+.filter-select {
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 8px 30px 8px 12px; font-size: 12px; font-weight: 500;
+  color: var(--text); background: var(--panel); outline: none; cursor: pointer;
+  appearance: none; transition: var(--transition);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 12px;
+}
+.filter-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+
+.result-badge {
+  font-size: 11px; font-weight: 700; color: var(--text-muted);
+  background: var(--bg); border: 1px solid var(--border);
+  padding: 6px 12px; border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+/* ── TABLE ── */
+.table-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.table-scroll { overflow-x: auto; }
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: 12.5px;
+}
+thead th {
+  padding: 11px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 10.5px; font-weight: 700;
+  color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;
+  white-space: nowrap; cursor: pointer; user-select: none;
+  transition: var(--transition);
+}
+thead th:hover { color: var(--primary); }
+thead th .sort-icon { margin-left: 4px; opacity: 0.4; }
+thead th.sorted .sort-icon { opacity: 1; color: var(--primary); }
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f8fafc; }
+tbody td { padding: 10px 14px; color: var(--text); font-weight: 500; vertical-align: middle; }
+tbody td.npsn { font-size: 11px; font-weight: 700; color: var(--text-muted); font-family: monospace; letter-spacing: 0.04em; }
+tbody td.nama { font-weight: 700; color: var(--text); max-width: 230px; }
+tbody td.nama span { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
+
+.badge {
+  font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  white-space: nowrap; letter-spacing: 0.04em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 4px; border: 1px solid transparent;
+}
+.badge-negeri { background: #eff6ff; color: #1d4ed8; border-color: rgba(59,130,246,0.2); }
+.badge-swasta { background: #fdf4ff; color: #7e22ce; border-color: rgba(168,85,247,0.2); }
+.badge-status-n { background: var(--status-op-light); color: var(--status-op-dark); border-color: rgba(16,185,129,0.2); }
+.badge-status-s { background: var(--status-non-light); color: var(--status-non-dark); border-color: rgba(244,63,94,0.2); }
+.badge-bentuk {
+  background: var(--bg); color: var(--text-muted);
+  border-color: var(--border); font-size: 10px;
+}
+
+/* PAGINATION */
+.pagination {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.page-info { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+.page-btns { display: flex; gap: 4px; }
+.page-btn {
+  padding: 5px 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--panel);
+  font-size: 12px; font-weight: 600; color: var(--text-muted);
+  cursor: pointer; transition: var(--transition); min-width: 32px; text-align: center;
+}
+.page-btn:hover { border-color: var(--primary); color: var(--primary); }
+.page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ── PAGE VIEWS ── */
+.page-view { display: none; }
+.page-view.active { display: flex; flex-direction: column; gap: 1.25rem; }
+
+/* ── MINI STAT ROW (charts page) ── */
+.mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mini-stat {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.mini-stat .ms-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.mini-stat .ms-value { font-size: 22px; font-weight: 800; color: var(--text); margin: 4px 0 2px; line-height: 1; }
+.mini-stat .ms-sub { font-size: 11px; font-weight: 500; color: var(--text-muted); }
+.mini-stat .ms-bar { height: 4px; background: var(--border); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+.mini-stat .ms-bar-fill { height: 100%; border-radius: 999px; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(15,23,42,0.4); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center; padding: 20px;
+  animation: fadeIn .2s ease-out;
+}
+.modal-overlay.open { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--panel); border-radius: var(--radius-lg);
+  max-width: 640px; width: 100%; max-height: 90vh;
+  display: flex; flex-direction: column;
+  box-shadow: var(--shadow-xl); border: 1px solid var(--border);
+  animation: slideUp .3s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.modal-header {
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+}
+.modal-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.modal-npsn { font-size: 12px; font-weight: 600; color: var(--text-muted); font-family: monospace; }
+.modal-close {
+  background: #f1f5f9; border: none; border-radius: 50%;
+  width: 34px; height: 34px; cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); transition: var(--transition); flex-shrink: 0;
+}
+.modal-close:hover { background: #e2e8f0; color: var(--text); transform: rotate(90deg); }
+
+.modal-body { padding: 22px; overflow-y: auto; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.detail-item { display: flex; flex-direction: column; gap: 3px; }
+.detail-item.full { grid-column: span 2; }
+.detail-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.detail-value { font-size: 13.5px; font-weight: 600; color: var(--text); }
+
+.modal-head-band {
+  padding: 12px 22px;
+  background: linear-gradient(135deg, var(--primary) 0%, #059669 100%);
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.modal-head-band .badge { background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.3); }
+
+/* ── EMPTY ── */
+.empty { text-align: center; padding: 3rem 2rem; color: var(--text-muted); font-size: 14px; font-weight: 500; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* FOOTER */
+footer {
+  background: var(--panel); border-top: 1px solid var(--border);
+  padding: 10px 1.5rem; font-size: 11px; font-weight: 500; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: space-between;
+}
+footer span { font-weight: 700; color: var(--primary); }
+
+@media (max-width: 1100px) {
+  .charts-grid { grid-template-columns: 1fr 1fr; }
+  .chart-card.wide { grid-column: span 2; }
+  .stats-strip { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 720px) {
+  .charts-grid { grid-template-columns: 1fr; }
+  .chart-card.wide { grid-column: span 1; }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-item.full { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======= HEADER ======= -->
+<header>
+  <div class="logo">🏫</div>
+  <div>
+    <h1>Sistem Informasi Data Sekolah</h1>
+    <div class="sub">Dashboard Monitoring Satuan Pendidikan</div>
+  </div>
+  <div class="header-right">
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+      <button class="nav-tab" onclick="switchTab('tabel')">📋 Tabel Data</button>
+      <button class="nav-tab" onclick="switchTab('grafik')">📈 Grafik</button>
+    </div>
+    <div id="loadingBadge" style="display:none;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#b45309;background:#fef3c7;padding:5px 12px;border-radius:999px;border:1px solid rgba(245,158,11,0.25);"></div>
+    <div class="live-badge">
+      <div class="dot"></div>
+      <span id="lastUpdate">—</span>
+    </div>
+  </div>
+</header>
+
+<!-- ======= STAT STRIP ======= -->
+<div class="stats-strip">
+  <div class="stat-card hl-total">
+    <div class="icon-box">🏫</div>
+    <div>
+      <div class="label">Total Sekolah</div>
+      <div class="value" id="st-total">—</div>
+    </div>
+  </div>
+  <div class="stat-card hl-negeri">
+    <div class="icon-box">🏛️</div>
+    <div>
+      <div class="label">Negeri</div>
+      <div class="value" id="st-negeri">—</div>
+    </div>
+  </div>
+  <div class="stat-card hl-swasta">
+    <div class="icon-box">🏢</div>
+    <div>
+      <div class="label">Swasta</div>
+      <div class="value" id="st-swasta">—</div>
+    </div>
+  </div>
+  <div class="stat-card hl-siswa">
+    <div class="icon-box">👩‍🎓</div>
+    <div>
+      <div class="label">Peserta Didik</div>
+      <div class="value" id="st-siswa">—</div>
+    </div>
+  </div>
+  <div class="stat-card hl-rombel">
+    <div class="icon-box">📚</div>
+    <div>
+      <div class="label">Rombel</div>
+      <div class="value" id="st-rombel">—</div>
+    </div>
+  </div>
+  <div class="stat-card hl-kab">
+    <div class="icon-box">🗺️</div>
+    <div>
+      <div class="label">Kab / Kota</div>
+      <div class="value" id="st-kab">—</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= MAIN CONTENT ======= -->
+<div class="content">
+
+  <!-- ── DASHBOARD TAB ── -->
+  <div class="page-view active" id="view-dashboard">
+
+    <div class="section-title">Ringkasan Statistik</div>
+
+    <div class="charts-grid">
+
+      <!-- Donut Status Negeri/Swasta -->
+      <div class="chart-card">
+        <div>
+          <div class="chart-label">Status Kepemilikan</div>
+          <div class="chart-sub">Negeri vs Swasta</div>
+        </div>
+        <canvas id="chartDonut"></canvas>
+        <div class="donut-legend" id="legendDonut"></div>
+      </div>
+
+      <!-- Bar Bentuk Satuan Pendidikan -->
+      <div class="chart-card">
+        <div>
+          <div class="chart-label">Sebaran Bentuk Sekolah</div>
+          <div class="chart-sub">Jumlah per jenjang</div>
+        </div>
+        <canvas id="chartBentuk"></canvas>
+      </div>
+
+      <!-- Progress Top Kab/Kota -->
+      <div class="chart-card">
+        <div>
+          <div class="chart-label">Top 6 Kab / Kota</div>
+          <div class="chart-sub">Jumlah sekolah terbanyak</div>
+        </div>
+        <div class="progress-list" id="progressKab"></div>
+      </div>
+
+    </div>
+
+    <div class="charts-grid" style="grid-template-columns: 1.4fr 1fr;">
+
+      <!-- Bar Horizontal Peserta Didik per Bentuk -->
+      <div class="chart-card">
+        <div>
+          <div class="chart-label">Peserta Didik per Jenjang</div>
+          <div class="chart-sub">Total siswa terdaftar</div>
+        </div>
+        <canvas id="chartSiswa"></canvas>
+      </div>
+
+      <!-- Progress Top Kecamatan -->
+      <div class="chart-card">
+        <div>
+          <div class="chart-label">Top Kecamatan</div>
+          <div class="chart-sub">Sebaran per kecamatan</div>
+        </div>
+        <div class="progress-list" id="progressKec"></div>
+      </div>
+
+    </div>
+
+  </div><!-- /dashboard -->
+
+  <!-- ── TABEL TAB ── -->
+  <div class="page-view" id="view-tabel">
+
+    <div class="table-toolbar">
+      <div class="search-box">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Cari nama sekolah, NPSN, kota...">
+      </div>
+      <select class="filter-select" id="filterBentuk">
+        <option value="">Semua Jenjang</option>
+      </select>
+      <select class="filter-select" id="filterStatus">
+        <option value="">Semua Status</option>
+        <option value="Negeri">Negeri</option>
+        <option value="Swasta">Swasta</option>
+      </select>
+      <select class="filter-select" id="filterKab">
+        <option value="">Semua Kab/Kota</option>
+      </select>
+      <div class="result-badge" id="resultBadge">— data</div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="sortTable('npsn')">NPSN <span class="sort-icon" id="sort-npsn">↕</span></th>
+              <th onclick="sortTable('nama')">Nama Satuan Pendidikan <span class="sort-icon" id="sort-nama">↕</span></th>
+              <th onclick="sortTable('bentuk')">Bentuk <span class="sort-icon" id="sort-bentuk">↕</span></th>
+              <th onclick="sortTable('siswa')">Peserta Didik <span class="sort-icon" id="sort-siswa">↕</span></th>
+              <th onclick="sortTable('rombel')">Rombel <span class="sort-icon" id="sort-rombel">↕</span></th>
+              <th onclick="sortTable('status')">Status <span class="sort-icon" id="sort-status">↕</span></th>
+              <th onclick="sortTable('pembina')">Pembina <span class="sort-icon" id="sort-pembina">↕</span></th>
+              <th onclick="sortTable('kab')">Kota/Kab <span class="sort-icon" id="sort-kab">↕</span></th>
+              <th onclick="sortTable('kecamatan')">Kecamatan <span class="sort-icon" id="sort-kecamatan">↕</span></th>
+              <th onclick="sortTable('kelurahan')">Kelurahan <span class="sort-icon" id="sort-kelurahan">↕</span></th>
+              <th onclick="sortTable('provinsi')">Provinsi <span class="sort-icon" id="sort-provinsi">↕</span></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div class="page-info" id="pageInfo">—</div>
+        <div class="page-btns" id="pageBtns"></div>
+      </div>
+    </div>
+
+  </div><!-- /tabel -->
+
+  <!-- ── GRAFIK TAB ── -->
+  <div class="page-view" id="view-grafik">
+
+    <div class="mini-stats" id="miniStats"></div>
+
+    <div class="section-title">Analisis Mendalam</div>
+
+    <div class="charts-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+
+      <!-- Doughnut Provinsi -->
+      <div class="chart-card">
+        <div>
+          <div class="chart-label">Distribusi Provinsi</div>
+          <div class="chart-sub">Sekolah per provinsi</div>
+        </div>
+        <canvas id="chartProvinsi"></canvas>
+        <div class="donut-legend" id="legendProvinsi"></div>
+      </div>
+
+      <!-- Rombel vs Siswa scatter-->
+      <div class="chart-card">
+        <div>
+          <div class="chart-label">Rasio Siswa per Rombel</div>
+          <div class="chart-sub">Rata-rata per jenjang</div>
+        </div>
+        <canvas id="chartRasio"></canvas>
+      </div>
+
+      <!-- Pembina -->
+      <div class="chart-card">
+        <div>
+          <div class="chart-label">Sebaran Pembina</div>
+          <div class="chart-sub">Jumlah per kementerian</div>
+        </div>
+        <canvas id="chartPembina"></canvas>
+        <div class="donut-legend" id="legendPembina"></div>
+      </div>
+
+    </div>
+
+    <!-- Full-width bar: top kelurahan -->
+    <div class="chart-card" style="height:260px;">
+      <div>
+        <div class="chart-label">Top 10 Kelurahan / Desa Terbanyak Sekolah</div>
+        <div class="chart-sub">Sebaran lokasi terfokus</div>
+      </div>
+      <canvas id="chartKelurahan" style="max-height:190px;"></canvas>
+    </div>
+
+  </div><!-- /grafik -->
+
+</div><!-- /content -->
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <span>Sistem Informasi Data Sekolah</span>
+  <span>Data bersumber dari Dapodik · <span id="footerDate">—</span></span>
+</footer>
+
+<!-- ======= DETAIL MODAL ======= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head-band" id="modalBand">
+      <span class="badge" id="modalBentukBadge"></span>
+      <span class="badge" id="modalStatusBadge"></span>
+      <span class="badge" id="modalPembBadge"></span>
+    </div>
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modalNama">—</div>
+        <div class="modal-npsn" id="modalNPSN">—</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid" id="modalGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================
+// KONFIGURASI — edit bagian ini sesuai kebutuhan Anda
+// =====================================================
+const CONFIG = {
+  // Tempel URL CSV Google Sheets Anda di sini
+  // Cara mendapatkan URL:
+  //   1. Buka Google Spreadsheet Anda
+  //   2. Klik File > Share > Publish to web
+  //   3. Pilih sheet yang ingin dipublikasikan, format: CSV
+  //   4. Klik Publish, lalu salin URL yang muncul
+  //   5. Tempel URL tersebut di bawah ini (ganti tanda '')
+  sheetsUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQpzhHFeP1TjAiDCw9D-lrRnEXT8gREpwXJ7EBRjHXs9dVF71SgP3jGuotNE-v1e7S47mRRHCl-0fEe/pub?gid=442714564&single=true&output=csv',
+
+  // Jika sheetsUrl kosong atau useSampleData = true,
+  // dashboard akan menampilkan data contoh bawaan
+  useSampleData: false,
+
+  // Mapping kolom CSV (urutan kolom di spreadsheet Anda, mulai dari 0)
+  // Sesuaikan jika urutan kolom berbeda
+  col: {
+    npsn:      0,   // A
+    nama:      1,   // B  Nama Satuan Pendidikan
+    bentuk:    2,   // C  Bentuk (SD, SMP, SMA, dst)
+    siswa:     3,   // D  Peserta Didik
+    rombel:    4,   // E  Rombel
+    status:    5,   // F  Negeri / Swasta
+    pembina:   6,   // G  Pembina (Kemdikbud / Kemenag / dst)
+    kab:       7,   // H  Kota/Kab
+    kecamatan: 8,   // I
+    kelurahan: 9,   // J
+    provinsi:  10,  // K
+  },
+
+  // Auto-refresh setiap N menit (0 = nonaktif)
+  refreshMinutes: 5,
+};
+
+// =====================================================
+// DATA CONTOH — dipakai saat sheetsUrl kosong
+// =====================================================
+const SAMPLE_DATA = [
+  {npsn:'20229001',nama:'SMA Negeri 1 Bandung',bentuk:'SMA',siswa:1240,rombel:34,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bandung',kecamatan:'Coblong',kelurahan:'Dago',provinsi:'Jawa Barat'},
+  {npsn:'20229002',nama:'SMK Negeri 2 Bandung',bentuk:'SMK',siswa:1850,rombel:56,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bandung',kecamatan:'Andir',kelurahan:'Garuda',provinsi:'Jawa Barat'},
+  {npsn:'20229003',nama:'SMP Negeri 5 Bandung',bentuk:'SMP',siswa:960,rombel:28,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bandung',kecamatan:'Lengkong',kelurahan:'Cijagra',provinsi:'Jawa Barat'},
+  {npsn:'20229004',nama:'SD Negeri Sukasari 1',bentuk:'SD',siswa:420,rombel:12,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bandung',kecamatan:'Sukasari',kelurahan:'Isola',provinsi:'Jawa Barat'},
+  {npsn:'20229005',nama:'MI Negeri 1 Cianjur',bentuk:'MI',siswa:380,rombel:12,status:'Negeri',pembina:'Kemenag',kab:'Kab. Cianjur',kecamatan:'Cianjur',kelurahan:'Mekarsari',provinsi:'Jawa Barat'},
+  {npsn:'20229006',nama:'MTs Negeri 1 Sukabumi',bentuk:'MTs',siswa:720,rombel:22,status:'Negeri',pembina:'Kemenag',kab:'Kab. Sukabumi',kecamatan:'Sukabumi',kelurahan:'Cikole',provinsi:'Jawa Barat'},
+  {npsn:'20229007',nama:'MA Negeri 1 Bogor',bentuk:'MA',siswa:840,rombel:24,status:'Negeri',pembina:'Kemenag',kab:'Kota Bogor',kecamatan:'Bogor Tengah',kelurahan:'Cibogor',provinsi:'Jawa Barat'},
+  {npsn:'20229008',nama:'SMA Swasta Al-Azhar',bentuk:'SMA',siswa:680,rombel:20,status:'Swasta',pembina:'Kemdikbud',kab:'Kota Bekasi',kecamatan:'Bekasi Utara',kelurahan:'Harapan Jaya',provinsi:'Jawa Barat'},
+  {npsn:'20229009',nama:'SMK Swasta Mandiri Teknik',bentuk:'SMK',siswa:1100,rombel:38,status:'Swasta',pembina:'Kemdikbud',kab:'Kab. Bekasi',kecamatan:'Cikarang Barat',kelurahan:'Cibitung',provinsi:'Jawa Barat'},
+  {npsn:'20229010',nama:'SMP Swasta Taruna Bangsa',bentuk:'SMP',siswa:540,rombel:16,status:'Swasta',pembina:'Kemdikbud',kab:'Kota Depok',kecamatan:'Beji',kelurahan:'Kukusan',provinsi:'Jawa Barat'},
+  {npsn:'20229011',nama:'SD Swasta Bina Insani',bentuk:'SD',siswa:360,rombel:12,status:'Swasta',pembina:'Kemdikbud',kab:'Kota Depok',kecamatan:'Pancoran Mas',kelurahan:'Depok',provinsi:'Jawa Barat'},
+  {npsn:'20229012',nama:'TK Negeri Pembina Bogor',bentuk:'TK',siswa:80,rombel:4,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bogor',kecamatan:'Tanah Sareal',kelurahan:'Kedungwaringin',provinsi:'Jawa Barat'},
+  {npsn:'20229013',nama:'SLB Negeri 1 Bandung',bentuk:'SLB',siswa:120,rombel:18,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bandung',kecamatan:'Cicendo',kelurahan:'Husein Sastranegara',provinsi:'Jawa Barat'},
+  {npsn:'20229014',nama:'SMA Negeri 3 Bogor',bentuk:'SMA',siswa:1100,rombel:32,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bogor',kecamatan:'Bogor Selatan',kelurahan:'Pamoyanan',provinsi:'Jawa Barat'},
+  {npsn:'20229015',nama:'SMK Negeri 1 Bekasi',bentuk:'SMK',siswa:2100,rombel:64,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bekasi',kecamatan:'Bekasi Selatan',kelurahan:'Marga Jaya',provinsi:'Jawa Barat'},
+  {npsn:'20229016',nama:'SMP Negeri 1 Cirebon',bentuk:'SMP',siswa:880,rombel:26,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Cirebon',kecamatan:'Kejaksan',kelurahan:'Sunyaragi',provinsi:'Jawa Barat'},
+  {npsn:'20229017',nama:'SD Negeri Karawang 1',bentuk:'SD',siswa:310,rombel:10,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Karawang',kecamatan:'Karawang Barat',kelurahan:'Karawang Kulon',provinsi:'Jawa Barat'},
+  {npsn:'20229018',nama:'MI Swasta Darul Ulum',bentuk:'MI',siswa:290,rombel:9,status:'Swasta',pembina:'Kemenag',kab:'Kab. Garut',kecamatan:'Garut Kota',kelurahan:'Kota Kulon',provinsi:'Jawa Barat'},
+  {npsn:'20229019',nama:'MTs Swasta Al-Hikmah',bentuk:'MTs',siswa:460,rombel:14,status:'Swasta',pembina:'Kemenag',kab:'Kab. Tasikmalaya',kecamatan:'Tasikmalaya',kelurahan:'Lengkongsari',provinsi:'Jawa Barat'},
+  {npsn:'20229020',nama:'MA Swasta Raudhatul Ulum',bentuk:'MA',siswa:390,rombel:12,status:'Swasta',pembina:'Kemenag',kab:'Kab. Ciamis',kecamatan:'Ciamis',kelurahan:'Ciamis',provinsi:'Jawa Barat'},
+];
+
+// =====================================================
+// STATE
+// =====================================================
+let allData = [];
+let filteredData = [];
+let currentPage = 1;
+const perPage = 10;
+let sortKey = '';
+let sortDir = 1;
+let chartsInit = { dashboard: false, grafik: false };
+
+// =====================================================
+// PARSE CSV — menangani field berisi koma dalam tanda kutip
+// =====================================================
+function parseCsvRow(row) {
+  const cols = [];
+  let cur = '', inQ = false;
+  for (let ch of row) {
+    if (ch === '"') { inQ = !inQ; }
+    else if (ch === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+    else { cur += ch; }
+  }
+  cols.push(cur.trim());
+  return cols;
+}
+
+// =====================================================
+// LOAD DARI GOOGLE SHEETS CSV
+// =====================================================
+async function loadFromSheets() {
+  if (!CONFIG.sheetsUrl || CONFIG.useSampleData) {
+    allData = SAMPLE_DATA;
+    showLoadingState(false, '⚠️ Menggunakan data contoh — isi CONFIG.sheetsUrl untuk memuat data nyata');
+    return;
+  }
+
+  showLoadingState(true);
+  try {
+    const res  = await fetch(CONFIG.sheetsUrl);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    const rows = text.trim().split('\n');
+
+    // Baris pertama = header, lewati
+    const dataRows = rows.slice(1);
+    const c = CONFIG.col;
+
+    allData = dataRows
+      .map(row => {
+        const cols = parseCsvRow(row);
+        const siswa  = parseInt(cols[c.siswa])  || 0;
+        const rombel = parseInt(cols[c.rombel]) || 0;
+        return {
+          npsn:      cols[c.npsn]      || '',
+          nama:      cols[c.nama]      || '',
+          bentuk:    cols[c.bentuk]    || '',
+          siswa,
+          rombel,
+          status:    cols[c.status]    || '',
+          pembina:   cols[c.pembina]   || '',
+          kab:       cols[c.kab]       || '',
+          kecamatan: cols[c.kecamatan] || '',
+          kelurahan: cols[c.kelurahan] || '',
+          provinsi:  cols[c.provinsi]  || '',
+        };
+      })
+      .filter(d => d.nama); // buang baris kosong
+
+    showLoadingState(false);
+    document.getElementById('lastUpdate').textContent = 'Update: ' + new Date().toLocaleTimeString('id-ID');
+  } catch (err) {
+    console.warn('Gagal memuat Sheets, pakai data contoh:', err);
+    allData = SAMPLE_DATA;
+    showLoadingState(false, '❌ Gagal memuat spreadsheet — tampil data contoh');
+  }
+}
+
+// =====================================================
+// LOADING STATE UI
+// =====================================================
+function showLoadingState(loading, msg = '') {
+  const badge = document.getElementById('loadingBadge');
+  if (loading) {
+    badge.style.display = 'flex';
+    badge.textContent   = '⏳ Memuat data...';
+  } else {
+    if (msg) {
+      badge.style.display = 'flex';
+      badge.textContent   = msg;
+      setTimeout(() => badge.style.display = 'none', 5000);
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+}
+
+// =====================================================
+// INIT
+// =====================================================
+async function init() {
+  document.getElementById('footerDate').textContent =
+    new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('searchInput').addEventListener('input', applyFilters);
+  document.getElementById('filterBentuk').addEventListener('change', applyFilters);
+  document.getElementById('filterStatus').addEventListener('change', applyFilters);
+  document.getElementById('filterKab').addEventListener('change', applyFilters);
+
+  await loadFromSheets();
+
+  filteredData = [...allData];
+  populateFilters();
+  updateStats();
+  renderTable();
+  buildDashboardCharts();
+
+  // Auto-refresh
+  if (CONFIG.refreshMinutes > 0) {
+    setInterval(async () => {
+      await loadFromSheets();
+      filteredData = [...allData];
+      populateFilters(true); // reset & rebuild
+      updateStats();
+      applyFilters();
+      rebuildDashboardCharts();
+    }, CONFIG.refreshMinutes * 60 * 1000);
+  }
+}
+
+// =====================================================
+// POPULATE FILTERS
+// =====================================================
+function populateFilters(reset = false) {
+  const bentukSet = [...new Set(allData.map(d=>d.bentuk))].sort();
+  const kabSet    = [...new Set(allData.map(d=>d.kab))].sort();
+  const fb = document.getElementById('filterBentuk');
+  const fk = document.getElementById('filterKab');
+  if (reset) {
+    while (fb.options.length > 1) fb.remove(1);
+    while (fk.options.length > 1) fk.remove(1);
+  }
+  bentukSet.forEach(b => { const o=document.createElement('option'); o.value=b; o.textContent=b; fb.appendChild(o); });
+  kabSet.forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent=k; fk.appendChild(o); });
+}
+
+// =====================================================
+// REBUILD CHARTS (saat auto-refresh)
+// =====================================================
+let dashChartInstances = {};
+function rebuildDashboardCharts() {
+  Object.values(dashChartInstances).forEach(c => c.destroy());
+  dashChartInstances = {};
+  chartsInit.grafik = false;
+  buildDashboardCharts();
+}
+
+// =====================================================
+// STATS
+// =====================================================
+function updateStats() {
+  const data = allData;
+  document.getElementById('st-total').textContent  = data.length.toLocaleString('id');
+  document.getElementById('st-negeri').textContent = data.filter(d=>d.status==='Negeri').length.toLocaleString('id');
+  document.getElementById('st-swasta').textContent = data.filter(d=>d.status==='Swasta').length.toLocaleString('id');
+  document.getElementById('st-siswa').textContent  = data.reduce((s,d)=>s+d.siswa,0).toLocaleString('id');
+  document.getElementById('st-rombel').textContent = data.reduce((s,d)=>s+d.rombel,0).toLocaleString('id');
+  document.getElementById('st-kab').textContent    = new Set(data.map(d=>d.kab)).size.toLocaleString('id');
+}
+
+// =====================================================
+// FILTERS
+// =====================================================
+function applyFilters() {
+  const q       = document.getElementById('searchInput').value.toLowerCase().trim();
+  const bentuk  = document.getElementById('filterBentuk').value;
+  const status  = document.getElementById('filterStatus').value;
+  const kab     = document.getElementById('filterKab').value;
+  filteredData  = allData.filter(d => {
+    const matchQ      = !q || d.nama.toLowerCase().includes(q) || d.npsn.includes(q) || d.kab.toLowerCase().includes(q) || d.kecamatan.toLowerCase().includes(q);
+    const matchBentuk = !bentuk || d.bentuk === bentuk;
+    const matchStatus = !status || d.status === status;
+    const matchKab    = !kab    || d.kab    === kab;
+    return matchQ && matchBentuk && matchStatus && matchKab;
+  });
+  if (sortKey) doSort(false);
+  currentPage = 1;
+  renderTable();
+}
+
+// =====================================================
+// TABLE RENDER
+// =====================================================
+function renderTable() {
+  const tbody = document.getElementById('tableBody');
+  const start = (currentPage - 1) * perPage;
+  const end   = start + perPage;
+  const page  = filteredData.slice(start, end);
+  document.getElementById('resultBadge').textContent = filteredData.length.toLocaleString('id') + ' data';
+
+  if (!page.length) {
+    tbody.innerHTML = '<tr><td colspan="11"><div class="empty">😔 Tidak ada data yang sesuai filter</div></td></tr>';
+  } else {
+    tbody.innerHTML = page.map((d,i) => `
+      <tr onclick="openModal(${allData.indexOf(d)})" style="cursor:pointer;">
+        <td class="npsn">${d.npsn}</td>
+        <td class="nama">${d.nama}<span>${d.kab}</span></td>
+        <td><span class="badge badge-bentuk">${d.bentuk}</span></td>
+        <td style="font-weight:700;text-align:right;">${d.siswa.toLocaleString('id')}</td>
+        <td style="text-align:center;font-weight:700;">${d.rombel}</td>
+        <td><span class="badge ${d.status==='Negeri'?'badge-status-n':'badge-status-s'}">${d.status}</span></td>
+        <td style="font-size:11.5px;">${d.pembina}</td>
+        <td style="font-size:11.5px;font-weight:600;">${d.kab}</td>
+        <td style="font-size:11.5px;">${d.kecamatan}</td>
+        <td style="font-size:11.5px;">${d.kelurahan}</td>
+        <td style="font-size:11.5px;">${d.provinsi}</td>
+      </tr>
+    `).join('');
+  }
+  renderPagination();
+}
+
+// =====================================================
+// PAGINATION
+// =====================================================
+function renderPagination() {
+  const total = Math.ceil(filteredData.length / perPage);
+  const start = (currentPage-1)*perPage+1;
+  const end   = Math.min(currentPage*perPage, filteredData.length);
+  document.getElementById('pageInfo').textContent = filteredData.length
+    ? `Menampilkan ${start}–${end} dari ${filteredData.length.toLocaleString('id')} data`
+    : 'Tidak ada data';
+  const btns = document.getElementById('pageBtns');
+  btns.innerHTML = '';
+  const addBtn = (label, page, disabled=false) => {
+    const b = document.createElement('button');
+    b.className = 'page-btn' + (page===currentPage?' active':'');
+    b.textContent = label;
+    b.disabled = disabled;
+    if (!disabled) b.onclick = () => { currentPage=page; renderTable(); };
+    btns.appendChild(b);
+  };
+  addBtn('‹', currentPage-1, currentPage===1);
+  const range = [];
+  for (let i=1;i<=total;i++) {
+    if (i===1||i===total||Math.abs(i-currentPage)<=1) range.push(i);
+    else if (range[range.length-1]!=='…') range.push('…');
+  }
+  range.forEach(p => {
+    if (p==='…') { const s=document.createElement('span'); s.textContent='…'; s.style.cssText='padding:5px 6px;color:var(--text-muted);font-size:12px'; btns.appendChild(s); }
+    else addBtn(p, p);
+  });
+  addBtn('›', currentPage+1, currentPage===total||!total);
+}
+
+// =====================================================
+// SORT
+// =====================================================
+function sortTable(key) {
+  if (sortKey === key) sortDir *= -1;
+  else { sortKey = key; sortDir = 1; }
+  document.querySelectorAll('.sort-icon').forEach(el => el.textContent = '↕');
+  document.querySelectorAll('thead th').forEach(el => el.classList.remove('sorted'));
+  const th = document.getElementById('sort-'+key);
+  if (th) { th.textContent = sortDir===1?'↑':'↓'; th.parentElement.classList.add('sorted'); }
+  doSort(true);
+}
+function doSort(rerender=true) {
+  const numKeys = ['siswa','rombel'];
+  filteredData.sort((a,b) => {
+    let va = a[sortKey], vb = b[sortKey];
+    if (numKeys.includes(sortKey)) return (va-vb)*sortDir;
+    return String(va).localeCompare(String(vb),'id')*sortDir;
+  });
+  if (rerender) { currentPage=1; renderTable(); }
+}
+
+// =====================================================
+// MODAL
+// =====================================================
+function openModal(idx) {
+  const d = allData[idx];
+  document.getElementById('modalNama').textContent  = d.nama;
+  document.getElementById('modalNPSN').textContent  = 'NPSN: ' + d.npsn;
+  document.getElementById('modalBentukBadge').textContent  = d.bentuk;
+  document.getElementById('modalStatusBadge').textContent  = d.status;
+  document.getElementById('modalPembBadge').textContent    = d.pembina;
+  const fields = [
+    {label:'NPSN',            value:d.npsn},
+    {label:'Nama Sekolah',    value:d.nama, full:true},
+    {label:'Bentuk',          value:d.bentuk},
+    {label:'Status',          value:d.status},
+    {label:'Pembina',         value:d.pembina},
+    {label:'Peserta Didik',   value:d.siswa.toLocaleString('id')+' siswa'},
+    {label:'Rombel',          value:d.rombel+' rombel'},
+    {label:'Rata-rata/Rombel',value:Math.round(d.siswa/d.rombel)+' siswa'},
+    {label:'Provinsi',        value:d.provinsi, full:true},
+    {label:'Kab / Kota',      value:d.kab},
+    {label:'Kecamatan',       value:d.kecamatan},
+    {label:'Kelurahan',       value:d.kelurahan},
+  ];
+  document.getElementById('modalGrid').innerHTML = fields.map(f=>`
+    <div class="detail-item${f.full?' full':''}">
+      <div class="detail-label">${f.label}</div>
+      <div class="detail-value">${f.value}</div>
+    </div>
+  `).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target===document.getElementById('modalOverlay')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+// =====================================================
+// TAB SWITCH
+// =====================================================
+function switchTab(tab) {
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.page-view').forEach(v=>v.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('view-'+tab).classList.add('active');
+  if (tab==='grafik' && !chartsInit.grafik) {
+    buildGrafikCharts();
+    chartsInit.grafik = true;
+  }
+}
+
+// =====================================================
+// CHART HELPERS
+// =====================================================
+const PALETTE = ['#10b981','#3b82f6','#a855f7','#f59e0b','#f43f5e','#06b6d4','#84cc16','#ec4899','#8b5cf6','#14b8a6'];
+
+function countBy(arr, key) {
+  return arr.reduce((acc, d) => {
+    acc[d[key]] = (acc[d[key]]||0)+1;
+    return acc;
+  }, {});
+}
+function sumBy(arr, key, valKey) {
+  return arr.reduce((acc, d) => {
+    acc[d[key]] = (acc[d[key]]||0) + d[valKey];
+    return acc;
+  }, {});
+}
+
+// =====================================================
+// DASHBOARD CHARTS
+// =====================================================
+function buildDashboardCharts() {
+  // Donut Negeri vs Swasta
+  const statusCount = countBy(allData, 'status');
+  const dLabels = Object.keys(statusCount);
+  const dData   = Object.values(statusCount);
+  new Chart(document.getElementById('chartDonut'), {
+    type: 'doughnut',
+    data: {
+      labels: dLabels,
+      datasets: [{ data: dData, backgroundColor: ['#10b981','#a855f7'], borderWidth: 2, borderColor: '#fff', hoverOffset: 6 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} sekolah` } } },
+      cutout: '65%'
+    }
+  });
+  const total = dData.reduce((s,v)=>s+v,0);
+  document.getElementById('legendDonut').innerHTML = dLabels.map((l,i)=>`
+    <div class="legend-row">
+      <div class="legend-dot" style="background:${['#10b981','#a855f7'][i]}"></div>
+      <span>${l}</span>
+      <span class="legend-pct">${dData[i]} (${Math.round(dData[i]/total*100)}%)</span>
+    </div>
+  `).join('');
+
+  // Bar Bentuk
+  const bentukCount = countBy(allData, 'bentuk');
+  const bLabels = Object.keys(bentukCount).sort();
+  const bData   = bLabels.map(k=>bentukCount[k]);
+  new Chart(document.getElementById('chartBentuk'), {
+    type: 'bar',
+    data: {
+      labels: bLabels,
+      datasets: [{ label: 'Jumlah Sekolah', data: bData,
+        backgroundColor: PALETTE.slice(0,bLabels.length),
+        borderRadius: 6, borderSkipped: false }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } },
+        y: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 }, stepSize: 1 } }
+      }
+    }
+  });
+
+  // Progress Kab
+  const kabCount = countBy(allData, 'kab');
+  const topKab   = Object.entries(kabCount).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxKab   = topKab[0][1];
+  document.getElementById('progressKab').innerHTML = topKab.map(([name,val],i)=>`
+    <div class="progress-item">
+      <div class="progress-row">
+        <span class="progress-name">${name}</span>
+        <span class="progress-val">${val} sekolah</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${Math.round(val/maxKab*100)}%;background:${PALETTE[i%PALETTE.length]}"></div>
+      </div>
+    </div>
+  `).join('');
+
+  // Bar Siswa per Bentuk
+  const siswaBentuk = sumBy(allData, 'bentuk', 'siswa');
+  const sLabels = Object.keys(siswaBentuk).sort();
+  const sData   = sLabels.map(k=>siswaBentuk[k]);
+  new Chart(document.getElementById('chartSiswa'), {
+    type: 'bar',
+    data: {
+      labels: sLabels,
+      datasets: [{ label: 'Peserta Didik', data: sData,
+        backgroundColor: PALETTE.slice(0,sLabels.length),
+        borderRadius: 6, borderSkipped: false }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } },
+        y: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+      }
+    }
+  });
+
+  // Progress Kecamatan
+  const kecCount = countBy(allData, 'kecamatan');
+  const topKec   = Object.entries(kecCount).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxKec   = topKec[0]?.[1] || 1;
+  document.getElementById('progressKec').innerHTML = topKec.map(([name,val],i)=>`
+    <div class="progress-item">
+      <div class="progress-row">
+        <span class="progress-name">${name}</span>
+        <span class="progress-val">${val}</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${Math.round(val/maxKec*100)}%;background:${PALETTE[(i+3)%PALETTE.length]}"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// =====================================================
+// GRAFIK CHARTS
+// =====================================================
+function buildGrafikCharts() {
+  // Mini stats
+  const negeri = allData.filter(d=>d.status==='Negeri').length;
+  const totalS = allData.reduce((s,d)=>s+d.siswa,0);
+  const totalR = allData.reduce((s,d)=>s+d.rombel,0);
+  const rasio  = (totalS/totalR).toFixed(1);
+  const miniData = [
+    {label:'Total Sekolah',   value:allData.length,       sub: 'Semua jenjang',   color:'#10b981', pct: 100},
+    {label:'% Negeri',        value: Math.round(negeri/allData.length*100)+'%', sub: negeri+' sekolah negeri', color:'#3b82f6', pct: Math.round(negeri/allData.length*100)},
+    {label:'Rata-rata Siswa', value: Math.round(totalS/allData.length), sub: 'per sekolah', color:'#a855f7', pct: 60},
+    {label:'Rata-rata Rombel',value: Math.round(totalR/allData.length), sub: 'per sekolah | rasio '+rasio, color:'#f59e0b', pct: 45},
+  ];
+  document.getElementById('miniStats').innerHTML = miniData.map(m=>`
+    <div class="mini-stat">
+      <div class="ms-label">${m.label}</div>
+      <div class="ms-value" style="color:${m.color}">${m.value}</div>
+      <div class="ms-sub">${m.sub}</div>
+      <div class="ms-bar"><div class="ms-bar-fill" style="width:${m.pct}%;background:${m.color}"></div></div>
+    </div>
+  `).join('');
+
+  // Donut Provinsi
+  const provCount = countBy(allData,'provinsi');
+  const pLabels = Object.keys(provCount);
+  const pData   = Object.values(provCount);
+  new Chart(document.getElementById('chartProvinsi'), {
+    type: 'doughnut',
+    data: { labels: pLabels, datasets: [{ data: pData, backgroundColor: PALETTE.slice(0,pLabels.length), borderWidth: 2, borderColor: '#fff', hoverOffset: 6 }] },
+    options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, cutout: '60%' }
+  });
+  const totalP = pData.reduce((s,v)=>s+v,0);
+  document.getElementById('legendProvinsi').innerHTML = pLabels.map((l,i)=>`
+    <div class="legend-row">
+      <div class="legend-dot" style="background:${PALETTE[i%PALETTE.length]}"></div>
+      <span>${l}</span>
+      <span class="legend-pct">${Math.round(pData[i]/totalP*100)}%</span>
+    </div>
+  `).join('');
+
+  // Rasio Siswa/Rombel per Bentuk
+  const siswaBentuk = sumBy(allData,'bentuk','siswa');
+  const rombelBentuk= sumBy(allData,'bentuk','rombel');
+  const rLabels = Object.keys(siswaBentuk).sort();
+  const rData   = rLabels.map(k=>Math.round(siswaBentuk[k]/(rombelBentuk[k]||1)));
+  new Chart(document.getElementById('chartRasio'), {
+    type: 'bar',
+    data: { labels: rLabels, datasets: [{ label: 'Siswa/Rombel', data: rData,
+      backgroundColor: PALETTE.slice(0,rLabels.length), borderRadius: 6, borderSkipped: false }] },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend:{display:false}, tooltip:{ callbacks:{ label: ctx=>' '+ctx.parsed.y+' siswa/rombel' } } },
+      scales: {
+        x: { grid:{display:false}, ticks:{font:{size:10,weight:'600'}} },
+        y: { grid:{color:'#f1f5f9'}, ticks:{font:{size:10}} }
+      }
+    }
+  });
+
+  // Donut Pembina
+  const pembCount = countBy(allData,'pembina');
+  const mbLabels  = Object.keys(pembCount);
+  const mbData    = Object.values(pembCount);
+  new Chart(document.getElementById('chartPembina'), {
+    type: 'doughnut',
+    data: { labels: mbLabels, datasets: [{ data: mbData, backgroundColor: ['#10b981','#f59e0b','#3b82f6'], borderWidth: 2, borderColor: '#fff', hoverOffset: 6 }] },
+    options: { responsive: true, maintainAspectRatio: true, plugins: { legend:{display:false} }, cutout: '60%' }
+  });
+  const totalMb = mbData.reduce((s,v)=>s+v,0);
+  document.getElementById('legendPembina').innerHTML = mbLabels.map((l,i)=>`
+    <div class="legend-row">
+      <div class="legend-dot" style="background:${['#10b981','#f59e0b','#3b82f6'][i]}"></div>
+      <span>${l}</span>
+      <span class="legend-pct">${mbData[i]} (${Math.round(mbData[i]/totalMb*100)}%)</span>
+    </div>
+  `).join('');
+
+  // Top 10 Kelurahan
+  const kelCount = countBy(allData,'kelurahan');
+  const topKel   = Object.entries(kelCount).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  new Chart(document.getElementById('chartKelurahan'), {
+    type: 'bar',
+    data: { labels: topKel.map(k=>k[0]), datasets: [{ label:'Jumlah Sekolah', data: topKel.map(k=>k[1]),
+      backgroundColor: PALETTE, borderRadius: 5, borderSkipped: false }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false} },
+      scales: {
+        x: { grid:{display:false}, ticks:{font:{size:10,weight:'600'}, maxRotation:30} },
+        y: { grid:{color:'#f1f5f9'}, ticks:{font:{size:10}, stepSize:1} }
+      }
+    }
+  });
+}
+
+// =====================================================
+// START
+// =====================================================
+init();
+
+/*
+====================================================
+PANDUAN PENGATURAN GOOGLE SHEETS
+
+1. Buat Google Spreadsheet dengan kolom header di baris pertama:
+   A: NPSN
+   B: Nama Satuan Pendidikan
+   C: Bentuk   (SD / SMP / SMA / SMK / MI / MTs / MA / TK / SLB)
+   D: Peserta Didik  (angka)
+   E: Rombel         (angka)
+   F: Status         (Negeri / Swasta)
+   G: Pembina        (Kemdikbud / Kemenag / dst)
+   H: Kota/Kab
+   I: Kecamatan
+   J: Kelurahan
+   K: Provinsi
+
+2. Isi data mulai baris kedua.
+
+3. Publikasikan sebagai CSV:
+   File > Share > Publish to web
+   → Pilih sheet Anda → Format: CSV → Publish
+   → Salin URL yang diberikan
+
+4. Tempel URL ke CONFIG.sheetsUrl di bagian atas script.
+
+5. Pastikan CONFIG.useSampleData = false
+
+6. Jika urutan kolom berbeda, sesuaikan CONFIG.col
+====================================================
+*/
+</script>
+</body>
+</html>
