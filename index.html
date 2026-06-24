@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistem Informasi Data Sekolah</title>
+<title>Sistem Informasi Data Sekolah — Kecamatan Ciwidey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -439,7 +439,7 @@ footer span { font-weight: 700; color: var(--primary); }
   <div class="logo">🏫</div>
   <div>
     <h1>Sistem Informasi Data Sekolah</h1>
-    <div class="sub">Dashboard Monitoring Satuan Pendidikan</div>
+    <div class="sub">Dashboard Monitoring Satuan Pendidikan · Kecamatan Ciwidey</div>
   </div>
   <div class="header-right">
     <div class="nav-tabs">
@@ -495,7 +495,7 @@ footer span { font-weight: 700; color: var(--primary); }
   <div class="stat-card hl-kab">
     <div class="icon-box">🗺️</div>
     <div>
-      <div class="label">Kab / Kota</div>
+      <div class="label">Jumlah Desa</div>
       <div class="value" id="st-kab">—</div>
     </div>
   </div>
@@ -530,40 +530,32 @@ footer span { font-weight: 700; color: var(--primary); }
         <canvas id="chartBentuk"></canvas>
       </div>
 
-      <!-- Progress Top Kab/Kota -->
+      <!-- Progress Top Desa -->
       <div class="chart-card">
         <div>
-          <div class="chart-label">Top 6 Kab / Kota</div>
-          <div class="chart-sub">Jumlah sekolah terbanyak</div>
+          <div class="chart-label">Desa Terbanyak Sekolah</div>
+          <div class="chart-sub">Jumlah sekolah per desa</div>
         </div>
         <div class="progress-list" id="progressKab"></div>
       </div>
 
     </div>
 
-    <div class="charts-grid" style="grid-template-columns: 1.4fr 1fr;">
+    <div class="charts-grid" style="grid-template-columns: 1fr;">
 
       <!-- Bar Horizontal Peserta Didik per Bentuk -->
       <div class="chart-card">
         <div>
           <div class="chart-label">Peserta Didik per Jenjang</div>
-          <div class="chart-sub">Total siswa terdaftar</div>
+          <div class="chart-sub">Total siswa terdaftar di Kecamatan Ciwidey</div>
         </div>
         <canvas id="chartSiswa"></canvas>
-      </div>
-
-      <!-- Progress Top Kecamatan -->
-      <div class="chart-card">
-        <div>
-          <div class="chart-label">Top Kecamatan</div>
-          <div class="chart-sub">Sebaran per kecamatan</div>
-        </div>
-        <div class="progress-list" id="progressKec"></div>
       </div>
 
     </div>
 
   </div><!-- /dashboard -->
+
 
   <!-- ── TABEL TAB ── -->
   <div class="page-view" id="view-tabel">
@@ -573,7 +565,7 @@ footer span { font-weight: 700; color: var(--primary); }
         <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
         </svg>
-        <input type="text" id="searchInput" placeholder="Cari nama sekolah, NPSN, kota...">
+        <input type="text" id="searchInput" placeholder="Cari nama sekolah, NPSN, desa...">
       </div>
       <select class="filter-select" id="filterBentuk">
         <option value="">Semua Jenjang</option>
@@ -584,7 +576,7 @@ footer span { font-weight: 700; color: var(--primary); }
         <option value="Swasta">Swasta</option>
       </select>
       <select class="filter-select" id="filterKab">
-        <option value="">Semua Kab/Kota</option>
+        <option value="">Semua Desa</option>
       </select>
       <div class="result-badge" id="resultBadge">— data</div>
     </div>
@@ -601,10 +593,7 @@ footer span { font-weight: 700; color: var(--primary); }
               <th onclick="sortTable('rombel')">Rombel <span class="sort-icon" id="sort-rombel">↕</span></th>
               <th onclick="sortTable('status')">Status <span class="sort-icon" id="sort-status">↕</span></th>
               <th onclick="sortTable('pembina')">Pembina <span class="sort-icon" id="sort-pembina">↕</span></th>
-              <th onclick="sortTable('kab')">Kota/Kab <span class="sort-icon" id="sort-kab">↕</span></th>
-              <th onclick="sortTable('kecamatan')">Kecamatan <span class="sort-icon" id="sort-kecamatan">↕</span></th>
-              <th onclick="sortTable('kelurahan')">Kelurahan <span class="sort-icon" id="sort-kelurahan">↕</span></th>
-              <th onclick="sortTable('provinsi')">Provinsi <span class="sort-icon" id="sort-provinsi">↕</span></th>
+              <th onclick="sortTable('kelurahan')">Desa <span class="sort-icon" id="sort-kelurahan">↕</span></th>
             </tr>
           </thead>
           <tbody id="tableBody"></tbody>
@@ -625,17 +614,7 @@ footer span { font-weight: 700; color: var(--primary); }
 
     <div class="section-title">Analisis Mendalam</div>
 
-    <div class="charts-grid" style="grid-template-columns: 1fr 1fr 1fr;">
-
-      <!-- Doughnut Provinsi -->
-      <div class="chart-card">
-        <div>
-          <div class="chart-label">Distribusi Provinsi</div>
-          <div class="chart-sub">Sekolah per provinsi</div>
-        </div>
-        <canvas id="chartProvinsi"></canvas>
-        <div class="donut-legend" id="legendProvinsi"></div>
-      </div>
+    <div class="charts-grid" style="grid-template-columns: 1fr 1fr;">
 
       <!-- Rombel vs Siswa scatter-->
       <div class="chart-card">
@@ -658,11 +637,11 @@ footer span { font-weight: 700; color: var(--primary); }
 
     </div>
 
-    <!-- Full-width bar: top kelurahan -->
+    <!-- Full-width bar: top desa -->
     <div class="chart-card" style="height:260px;">
       <div>
-        <div class="chart-label">Top 10 Kelurahan / Desa Terbanyak Sekolah</div>
-        <div class="chart-sub">Sebaran lokasi terfokus</div>
+        <div class="chart-label">Desa Terbanyak Sekolah</div>
+        <div class="chart-sub">Sebaran lokasi sekolah di Kecamatan Ciwidey</div>
       </div>
       <canvas id="chartKelurahan" style="max-height:190px;"></canvas>
     </div>
@@ -673,7 +652,7 @@ footer span { font-weight: 700; color: var(--primary); }
 
 <!-- ======= FOOTER ======= -->
 <footer>
-  <span>Sistem Informasi Data Sekolah</span>
+  <span>Sistem Informasi Data Sekolah — Kecamatan Ciwidey</span>
   <span>Data bersumber dari Dapodik · <span id="footerDate">—</span></span>
 </footer>
 
@@ -738,28 +717,29 @@ const CONFIG = {
 
 // =====================================================
 // DATA CONTOH — dipakai saat sheetsUrl kosong
+// Disesuaikan untuk Kecamatan Ciwidey, Kab. Bandung
 // =====================================================
 const SAMPLE_DATA = [
-  {npsn:'20229001',nama:'SMA Negeri 1 Bandung',bentuk:'SMA',siswa:1240,rombel:34,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bandung',kecamatan:'Coblong',kelurahan:'Dago',provinsi:'Jawa Barat'},
-  {npsn:'20229002',nama:'SMK Negeri 2 Bandung',bentuk:'SMK',siswa:1850,rombel:56,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bandung',kecamatan:'Andir',kelurahan:'Garuda',provinsi:'Jawa Barat'},
-  {npsn:'20229003',nama:'SMP Negeri 5 Bandung',bentuk:'SMP',siswa:960,rombel:28,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bandung',kecamatan:'Lengkong',kelurahan:'Cijagra',provinsi:'Jawa Barat'},
-  {npsn:'20229004',nama:'SD Negeri Sukasari 1',bentuk:'SD',siswa:420,rombel:12,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bandung',kecamatan:'Sukasari',kelurahan:'Isola',provinsi:'Jawa Barat'},
-  {npsn:'20229005',nama:'MI Negeri 1 Cianjur',bentuk:'MI',siswa:380,rombel:12,status:'Negeri',pembina:'Kemenag',kab:'Kab. Cianjur',kecamatan:'Cianjur',kelurahan:'Mekarsari',provinsi:'Jawa Barat'},
-  {npsn:'20229006',nama:'MTs Negeri 1 Sukabumi',bentuk:'MTs',siswa:720,rombel:22,status:'Negeri',pembina:'Kemenag',kab:'Kab. Sukabumi',kecamatan:'Sukabumi',kelurahan:'Cikole',provinsi:'Jawa Barat'},
-  {npsn:'20229007',nama:'MA Negeri 1 Bogor',bentuk:'MA',siswa:840,rombel:24,status:'Negeri',pembina:'Kemenag',kab:'Kota Bogor',kecamatan:'Bogor Tengah',kelurahan:'Cibogor',provinsi:'Jawa Barat'},
-  {npsn:'20229008',nama:'SMA Swasta Al-Azhar',bentuk:'SMA',siswa:680,rombel:20,status:'Swasta',pembina:'Kemdikbud',kab:'Kota Bekasi',kecamatan:'Bekasi Utara',kelurahan:'Harapan Jaya',provinsi:'Jawa Barat'},
-  {npsn:'20229009',nama:'SMK Swasta Mandiri Teknik',bentuk:'SMK',siswa:1100,rombel:38,status:'Swasta',pembina:'Kemdikbud',kab:'Kab. Bekasi',kecamatan:'Cikarang Barat',kelurahan:'Cibitung',provinsi:'Jawa Barat'},
-  {npsn:'20229010',nama:'SMP Swasta Taruna Bangsa',bentuk:'SMP',siswa:540,rombel:16,status:'Swasta',pembina:'Kemdikbud',kab:'Kota Depok',kecamatan:'Beji',kelurahan:'Kukusan',provinsi:'Jawa Barat'},
-  {npsn:'20229011',nama:'SD Swasta Bina Insani',bentuk:'SD',siswa:360,rombel:12,status:'Swasta',pembina:'Kemdikbud',kab:'Kota Depok',kecamatan:'Pancoran Mas',kelurahan:'Depok',provinsi:'Jawa Barat'},
-  {npsn:'20229012',nama:'TK Negeri Pembina Bogor',bentuk:'TK',siswa:80,rombel:4,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bogor',kecamatan:'Tanah Sareal',kelurahan:'Kedungwaringin',provinsi:'Jawa Barat'},
-  {npsn:'20229013',nama:'SLB Negeri 1 Bandung',bentuk:'SLB',siswa:120,rombel:18,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bandung',kecamatan:'Cicendo',kelurahan:'Husein Sastranegara',provinsi:'Jawa Barat'},
-  {npsn:'20229014',nama:'SMA Negeri 3 Bogor',bentuk:'SMA',siswa:1100,rombel:32,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bogor',kecamatan:'Bogor Selatan',kelurahan:'Pamoyanan',provinsi:'Jawa Barat'},
-  {npsn:'20229015',nama:'SMK Negeri 1 Bekasi',bentuk:'SMK',siswa:2100,rombel:64,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Bekasi',kecamatan:'Bekasi Selatan',kelurahan:'Marga Jaya',provinsi:'Jawa Barat'},
-  {npsn:'20229016',nama:'SMP Negeri 1 Cirebon',bentuk:'SMP',siswa:880,rombel:26,status:'Negeri',pembina:'Kemdikbud',kab:'Kota Cirebon',kecamatan:'Kejaksan',kelurahan:'Sunyaragi',provinsi:'Jawa Barat'},
-  {npsn:'20229017',nama:'SD Negeri Karawang 1',bentuk:'SD',siswa:310,rombel:10,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Karawang',kecamatan:'Karawang Barat',kelurahan:'Karawang Kulon',provinsi:'Jawa Barat'},
-  {npsn:'20229018',nama:'MI Swasta Darul Ulum',bentuk:'MI',siswa:290,rombel:9,status:'Swasta',pembina:'Kemenag',kab:'Kab. Garut',kecamatan:'Garut Kota',kelurahan:'Kota Kulon',provinsi:'Jawa Barat'},
-  {npsn:'20229019',nama:'MTs Swasta Al-Hikmah',bentuk:'MTs',siswa:460,rombel:14,status:'Swasta',pembina:'Kemenag',kab:'Kab. Tasikmalaya',kecamatan:'Tasikmalaya',kelurahan:'Lengkongsari',provinsi:'Jawa Barat'},
-  {npsn:'20229020',nama:'MA Swasta Raudhatul Ulum',bentuk:'MA',siswa:390,rombel:12,status:'Swasta',pembina:'Kemenag',kab:'Kab. Ciamis',kecamatan:'Ciamis',kelurahan:'Ciamis',provinsi:'Jawa Barat'},
+  {npsn:'20229001',nama:'SMA Negeri 1 Ciwidey',bentuk:'SMA',siswa:840,rombel:24,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Ciwidey',provinsi:'Jawa Barat'},
+  {npsn:'20229002',nama:'SMK Negeri 1 Ciwidey',bentuk:'SMK',siswa:960,rombel:30,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Panundaan',provinsi:'Jawa Barat'},
+  {npsn:'20229003',nama:'SMP Negeri 1 Ciwidey',bentuk:'SMP',siswa:720,rombel:22,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Ciwidey',provinsi:'Jawa Barat'},
+  {npsn:'20229004',nama:'SMP Negeri 2 Ciwidey',bentuk:'SMP',siswa:540,rombel:18,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Lebakmuncang',provinsi:'Jawa Barat'},
+  {npsn:'20229005',nama:'SD Negeri Ciwidey 1',bentuk:'SD',siswa:310,rombel:10,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Ciwidey',provinsi:'Jawa Barat'},
+  {npsn:'20229006',nama:'SD Negeri Panundaan 1',bentuk:'SD',siswa:280,rombel:9,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Panundaan',provinsi:'Jawa Barat'},
+  {npsn:'20229007',nama:'SD Negeri Lebakmuncang 1',bentuk:'SD',siswa:260,rombel:8,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Lebakmuncang',provinsi:'Jawa Barat'},
+  {npsn:'20229008',nama:'SD Negeri Rawabogo 1',bentuk:'SD',siswa:240,rombel:8,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Rawabogo',provinsi:'Jawa Barat'},
+  {npsn:'20229009',nama:'SD Negeri Sukawening 1',bentuk:'SD',siswa:220,rombel:7,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Sukawening',provinsi:'Jawa Barat'},
+  {npsn:'20229010',nama:'MI Al-Hikmah Ciwidey',bentuk:'MI',siswa:190,rombel:6,status:'Swasta',pembina:'Kemenag',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Panyocokan',provinsi:'Jawa Barat'},
+  {npsn:'20229011',nama:'MTs Al-Hikmah Ciwidey',bentuk:'MTs',siswa:260,rombel:8,status:'Swasta',pembina:'Kemenag',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Panyocokan',provinsi:'Jawa Barat'},
+  {npsn:'20229012',nama:'MA Al-Hikmah Ciwidey',bentuk:'MA',siswa:210,rombel:6,status:'Swasta',pembina:'Kemenag',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Panyocokan',provinsi:'Jawa Barat'},
+  {npsn:'20229013',nama:'SMP Swasta Bina Mandiri',bentuk:'SMP',siswa:180,rombel:6,status:'Swasta',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Nengkelan',provinsi:'Jawa Barat'},
+  {npsn:'20229014',nama:'SD Swasta Bina Mandiri',bentuk:'SD',siswa:150,rombel:6,status:'Swasta',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Nengkelan',provinsi:'Jawa Barat'},
+  {npsn:'20229015',nama:'TK Negeri Pembina Ciwidey',bentuk:'TK',siswa:90,rombel:4,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Ciwidey',provinsi:'Jawa Barat'},
+  {npsn:'20229016',nama:'TK Swasta Mutiara Bunda',bentuk:'TK',siswa:70,rombel:3,status:'Swasta',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Sukawening',provinsi:'Jawa Barat'},
+  {npsn:'20229017',nama:'SD Negeri Panyocokan 1',bentuk:'SD',siswa:200,rombel:7,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Panyocokan',provinsi:'Jawa Barat'},
+  {npsn:'20229018',nama:'SD Negeri Nengkelan 1',bentuk:'SD',siswa:175,rombel:6,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Nengkelan',provinsi:'Jawa Barat'},
+  {npsn:'20229019',nama:'SLB Negeri Ciwidey',bentuk:'SLB',siswa:60,rombel:9,status:'Negeri',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Ciwidey',provinsi:'Jawa Barat'},
+  {npsn:'20229020',nama:'SMK Swasta Karya Bakti',bentuk:'SMK',siswa:310,rombel:10,status:'Swasta',pembina:'Kemdikbud',kab:'Kab. Bandung',kecamatan:'Ciwidey',kelurahan:'Rawabogo',provinsi:'Jawa Barat'},
 ];
 
 // =====================================================
@@ -789,6 +769,28 @@ function parseCsvRow(row) {
 }
 
 // =====================================================
+// NORMALISASI TEKS
+// Spreadsheet sering berisi variasi penulisan seperti
+// "NEGERI", "negeri ", " Swasta" dll. Fungsi ini merapikan
+// jadi format baku "Negeri" / "Swasta", sehingga filter
+// dropdown (yang nilainya persis "Negeri"/"Swasta") selalu
+// cocok dengan data hasil parsing CSV. Ini memperbaiki bug
+// filter Status yang sebelumnya tidak menampilkan data.
+// =====================================================
+function normalizeStatus(val) {
+  const v = String(val || '').trim().toLowerCase();
+  if (v.startsWith('negeri') || v === 'n') return 'Negeri';
+  if (v.startsWith('swasta') || v === 's') return 'Swasta';
+  return String(val || '').trim();
+}
+function normalizeText(val) {
+  return String(val || '').trim().replace(/\s+/g, ' ');
+}
+function normalizeBentuk(val) {
+  return normalizeText(val).toUpperCase();
+}
+
+// =====================================================
 // LOAD DARI GOOGLE SHEETS CSV
 // =====================================================
 async function loadFromSheets() {
@@ -810,25 +812,26 @@ async function loadFromSheets() {
     const c = CONFIG.col;
 
     allData = dataRows
+      .filter(row => row.trim()) // buang baris kosong mentah
       .map(row => {
         const cols = parseCsvRow(row);
         const siswa  = parseInt(cols[c.siswa])  || 0;
         const rombel = parseInt(cols[c.rombel]) || 0;
         return {
-          npsn:      cols[c.npsn]      || '',
-          nama:      cols[c.nama]      || '',
-          bentuk:    cols[c.bentuk]    || '',
+          npsn:      normalizeText(cols[c.npsn]),
+          nama:      normalizeText(cols[c.nama]),
+          bentuk:    normalizeBentuk(cols[c.bentuk]),
           siswa,
           rombel,
-          status:    cols[c.status]    || '',
-          pembina:   cols[c.pembina]   || '',
-          kab:       cols[c.kab]       || '',
-          kecamatan: cols[c.kecamatan] || '',
-          kelurahan: cols[c.kelurahan] || '',
-          provinsi:  cols[c.provinsi]  || '',
+          status:    normalizeStatus(cols[c.status]),
+          pembina:   normalizeText(cols[c.pembina]),
+          kab:       normalizeText(cols[c.kab]),
+          kecamatan: normalizeText(cols[c.kecamatan]),
+          kelurahan: normalizeText(cols[c.kelurahan]),
+          provinsi:  normalizeText(cols[c.provinsi]),
         };
       })
-      .filter(d => d.nama); // buang baris kosong
+      .filter(d => d.nama); // buang baris tanpa nama sekolah
 
     showLoadingState(false);
     document.getElementById('lastUpdate').textContent = 'Update: ' + new Date().toLocaleTimeString('id-ID');
@@ -895,7 +898,7 @@ async function init() {
 // =====================================================
 function populateFilters(reset = false) {
   const bentukSet = [...new Set(allData.map(d=>d.bentuk))].sort();
-  const kabSet    = [...new Set(allData.map(d=>d.kab))].sort();
+  const desaSet   = [...new Set(allData.map(d=>d.kelurahan))].filter(Boolean).sort();
   const fb = document.getElementById('filterBentuk');
   const fk = document.getElementById('filterKab');
   if (reset) {
@@ -903,7 +906,7 @@ function populateFilters(reset = false) {
     while (fk.options.length > 1) fk.remove(1);
   }
   bentukSet.forEach(b => { const o=document.createElement('option'); o.value=b; o.textContent=b; fb.appendChild(o); });
-  kabSet.forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent=k; fk.appendChild(o); });
+  desaSet.forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent=k; fk.appendChild(o); });
 }
 
 // =====================================================
@@ -927,7 +930,7 @@ function updateStats() {
   document.getElementById('st-swasta').textContent = data.filter(d=>d.status==='Swasta').length.toLocaleString('id');
   document.getElementById('st-siswa').textContent  = data.reduce((s,d)=>s+d.siswa,0).toLocaleString('id');
   document.getElementById('st-rombel').textContent = data.reduce((s,d)=>s+d.rombel,0).toLocaleString('id');
-  document.getElementById('st-kab').textContent    = new Set(data.map(d=>d.kab)).size.toLocaleString('id');
+  document.getElementById('st-kab').textContent    = new Set(data.map(d=>d.kelurahan)).size.toLocaleString('id');
 }
 
 // =====================================================
@@ -937,13 +940,13 @@ function applyFilters() {
   const q       = document.getElementById('searchInput').value.toLowerCase().trim();
   const bentuk  = document.getElementById('filterBentuk').value;
   const status  = document.getElementById('filterStatus').value;
-  const kab     = document.getElementById('filterKab').value;
+  const desa    = document.getElementById('filterKab').value;
   filteredData  = allData.filter(d => {
-    const matchQ      = !q || d.nama.toLowerCase().includes(q) || d.npsn.includes(q) || d.kab.toLowerCase().includes(q) || d.kecamatan.toLowerCase().includes(q);
-    const matchBentuk = !bentuk || d.bentuk === bentuk;
-    const matchStatus = !status || d.status === status;
-    const matchKab    = !kab    || d.kab    === kab;
-    return matchQ && matchBentuk && matchStatus && matchKab;
+    const matchQ      = !q || d.nama.toLowerCase().includes(q) || d.npsn.toLowerCase().includes(q) || d.kelurahan.toLowerCase().includes(q) || d.pembina.toLowerCase().includes(q);
+    const matchBentuk = !bentuk || d.bentuk.toLowerCase() === bentuk.toLowerCase();
+    const matchStatus = !status || d.status.toLowerCase() === status.toLowerCase();
+    const matchDesa   = !desa   || d.kelurahan.toLowerCase() === desa.toLowerCase();
+    return matchQ && matchBentuk && matchStatus && matchDesa;
   });
   if (sortKey) doSort(false);
   currentPage = 1;
@@ -961,21 +964,18 @@ function renderTable() {
   document.getElementById('resultBadge').textContent = filteredData.length.toLocaleString('id') + ' data';
 
   if (!page.length) {
-    tbody.innerHTML = '<tr><td colspan="11"><div class="empty">😔 Tidak ada data yang sesuai filter</div></td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty">😔 Tidak ada data yang sesuai filter</div></td></tr>';
   } else {
     tbody.innerHTML = page.map((d,i) => `
       <tr onclick="openModal(${allData.indexOf(d)})" style="cursor:pointer;">
         <td class="npsn">${d.npsn}</td>
-        <td class="nama">${d.nama}<span>${d.kab}</span></td>
+        <td class="nama">${d.nama}<span>Desa ${d.kelurahan}</span></td>
         <td><span class="badge badge-bentuk">${d.bentuk}</span></td>
         <td style="font-weight:700;text-align:right;">${d.siswa.toLocaleString('id')}</td>
         <td style="text-align:center;font-weight:700;">${d.rombel}</td>
         <td><span class="badge ${d.status==='Negeri'?'badge-status-n':'badge-status-s'}">${d.status}</span></td>
         <td style="font-size:11.5px;">${d.pembina}</td>
-        <td style="font-size:11.5px;font-weight:600;">${d.kab}</td>
-        <td style="font-size:11.5px;">${d.kecamatan}</td>
-        <td style="font-size:11.5px;">${d.kelurahan}</td>
-        <td style="font-size:11.5px;">${d.provinsi}</td>
+        <td style="font-size:11.5px;font-weight:600;">${d.kelurahan}</td>
       </tr>
     `).join('');
   }
@@ -1055,11 +1055,9 @@ function openModal(idx) {
     {label:'Pembina',         value:d.pembina},
     {label:'Peserta Didik',   value:d.siswa.toLocaleString('id')+' siswa'},
     {label:'Rombel',          value:d.rombel+' rombel'},
-    {label:'Rata-rata/Rombel',value:Math.round(d.siswa/d.rombel)+' siswa'},
-    {label:'Provinsi',        value:d.provinsi, full:true},
-    {label:'Kab / Kota',      value:d.kab},
-    {label:'Kecamatan',       value:d.kecamatan},
-    {label:'Kelurahan',       value:d.kelurahan},
+    {label:'Rata-rata/Rombel',value:Math.round(d.siswa/(d.rombel||1))+' siswa'},
+    {label:'Kecamatan',       value:d.kecamatan, full:true},
+    {label:'Desa',            value:d.kelurahan, full:true},
   ];
   document.getElementById('modalGrid').innerHTML = fields.map(f=>`
     <div class="detail-item${f.full?' full':''}">
@@ -1160,18 +1158,18 @@ function buildDashboardCharts() {
     }
   });
 
-  // Progress Kab
-  const kabCount = countBy(allData, 'kab');
-  const topKab   = Object.entries(kabCount).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  const maxKab   = topKab[0][1];
-  document.getElementById('progressKab').innerHTML = topKab.map(([name,val],i)=>`
+  // Progress Desa terbanyak sekolah
+  const desaCount = countBy(allData, 'kelurahan');
+  const topDesa   = Object.entries(desaCount).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxDesa   = topDesa[0]?.[1] || 1;
+  document.getElementById('progressKab').innerHTML = topDesa.map(([name,val],i)=>`
     <div class="progress-item">
       <div class="progress-row">
         <span class="progress-name">${name}</span>
         <span class="progress-val">${val} sekolah</span>
       </div>
       <div class="progress-track">
-        <div class="progress-fill" style="width:${Math.round(val/maxKab*100)}%;background:${PALETTE[i%PALETTE.length]}"></div>
+        <div class="progress-fill" style="width:${Math.round(val/maxDesa*100)}%;background:${PALETTE[i%PALETTE.length]}"></div>
       </div>
     </div>
   `).join('');
@@ -1198,22 +1196,6 @@ function buildDashboardCharts() {
       }
     }
   });
-
-  // Progress Kecamatan
-  const kecCount = countBy(allData, 'kecamatan');
-  const topKec   = Object.entries(kecCount).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  const maxKec   = topKec[0]?.[1] || 1;
-  document.getElementById('progressKec').innerHTML = topKec.map(([name,val],i)=>`
-    <div class="progress-item">
-      <div class="progress-row">
-        <span class="progress-name">${name}</span>
-        <span class="progress-val">${val}</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" style="width:${Math.round(val/maxKec*100)}%;background:${PALETTE[(i+3)%PALETTE.length]}"></div>
-      </div>
-    </div>
-  `).join('');
 }
 
 // =====================================================
@@ -1237,24 +1219,6 @@ function buildGrafikCharts() {
       <div class="ms-value" style="color:${m.color}">${m.value}</div>
       <div class="ms-sub">${m.sub}</div>
       <div class="ms-bar"><div class="ms-bar-fill" style="width:${m.pct}%;background:${m.color}"></div></div>
-    </div>
-  `).join('');
-
-  // Donut Provinsi
-  const provCount = countBy(allData,'provinsi');
-  const pLabels = Object.keys(provCount);
-  const pData   = Object.values(provCount);
-  new Chart(document.getElementById('chartProvinsi'), {
-    type: 'doughnut',
-    data: { labels: pLabels, datasets: [{ data: pData, backgroundColor: PALETTE.slice(0,pLabels.length), borderWidth: 2, borderColor: '#fff', hoverOffset: 6 }] },
-    options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, cutout: '60%' }
-  });
-  const totalP = pData.reduce((s,v)=>s+v,0);
-  document.getElementById('legendProvinsi').innerHTML = pLabels.map((l,i)=>`
-    <div class="legend-row">
-      <div class="legend-dot" style="background:${PALETTE[i%PALETTE.length]}"></div>
-      <span>${l}</span>
-      <span class="legend-pct">${Math.round(pData[i]/totalP*100)}%</span>
     </div>
   `).join('');
 
