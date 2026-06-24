@@ -1160,7 +1160,7 @@ function buildDashboardCharts() {
 
   // Progress Desa terbanyak sekolah
   const desaCount = countBy(allData, 'kelurahan');
-  const topDesa   = Object.entries(desaCount).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const topDesa   = Object.entries(desaCount).sort((a,b)=>b[1]-a[1]);
   const maxDesa   = topDesa[0]?.[1] || 1;
   document.getElementById('progressKab').innerHTML = topDesa.map(([name,val],i)=>`
     <div class="progress-item">
@@ -1259,9 +1259,9 @@ function buildGrafikCharts() {
     </div>
   `).join('');
 
-  // Top 10 Kelurahan
+  // Semua Kelurahan
   const kelCount = countBy(allData,'kelurahan');
-  const topKel   = Object.entries(kelCount).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const topKel   = Object.entries(kelCount).sort((a,b)=>b[1]-a[1]);
   new Chart(document.getElementById('chartKelurahan'), {
     type: 'bar',
     data: { labels: topKel.map(k=>k[0]), datasets: [{ label:'Jumlah Sekolah', data: topKel.map(k=>k[1]),
